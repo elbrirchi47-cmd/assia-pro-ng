@@ -90,7 +90,7 @@
     function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;frames++;acc+=dt;if(acc>.5){const fps=Math.round(frames/acc);$('#fps').textContent=fps;$('#speed').textContent=fps+' FPS';frames=0;acc=0}
       const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#02070d';ctx.fillRect(0,0,w,h);
       if(state.video&&state.video.readyState>=2)ctx.drawImage(state.video,0,0,w,h);
-      ctx.strokeStyle='rgba(53,217,255,.10)';for(let x=0;x<w;x+=48){ctx.beginPath();ctx.moveTo(x,h*.36);ctx.lineTo(w*.5,h*.88);ctx.stroke()}for(let y=h*.4;y<h;y+=(h-y)*.25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+      ctx.strokeStyle='rgba(53,217,255,.10)';for(let x=0;x<w;x+=48){ctx.beginPath();ctx.moveTo(x,h*.36);ctx.lineTo(w*.5,h*.88);ctx.stroke()}for(let i=0;i<12;i++){const y=h*(1-.6*Math.pow(.75,i));ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
       const cx=w*.5,foot=h*.88,head=h*(.88-.68),sway=Math.sin(now*.001)*w*.025;ctx.strokeStyle='#57e6a5';ctx.lineWidth=3;
       const pts=[[cx+sway,head],[cx+sway,h*.25],[cx-w*.08,h*.38],[cx+w*.08,h*.38],[cx-w*.08,h*.52],[cx+w*.08,h*.52],[cx-w*.055,h*.68],[cx+w*.055,h*.68],[cx-w*.055,foot],[cx+w*.055,foot]];
       [[0,1],[1,2],[1,3],[2,4],[3,5],[1,6],[1,7],[6,8],[7,9]].forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(...pts[a]);ctx.lineTo(...pts[b]);ctx.stroke()});pts.forEach(p=>{ctx.beginPath();ctx.arc(p[0],p[1],5,0,7);ctx.fillStyle='#35d9ff';ctx.fill()});
