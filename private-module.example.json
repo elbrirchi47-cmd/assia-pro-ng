@@ -1,5 +1,0 @@
-{
-  "enabled": false,
-  "url": "https://modules.example.com/assia-private-module.js",
-  "origins": ["https://modules.example.com"]
-}
