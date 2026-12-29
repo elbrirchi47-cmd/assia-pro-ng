@@ -17,3 +17,5 @@ python3 -m http.server 4173
 ```
 
 Puis ouvrir `http://localhost:4173`.
+
+ASSIA PRO NG — interface optimisée Z-opt, gyroscope 3D et tableau de bord sécurisé
