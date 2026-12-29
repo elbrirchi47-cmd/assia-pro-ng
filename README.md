@@ -8,6 +8,7 @@ Interface web locale de vision Z-opt, calibration gyroscope, profils, tests, cap
 - Les permissions caméra et gyroscope sont demandées uniquement par l'utilisateur.
 - Les données sensibles doivent rester locales via `localStorage` jusqu'à l'ajout d'un backend authentifié.
 - Aucun paiement n'est effectué par cette page.
+- Les modules privés doivent être hébergés séparément en HTTPS. `private-module.example.json` décrit uniquement le format public de configuration.
 
 ## Aperçu local
 
